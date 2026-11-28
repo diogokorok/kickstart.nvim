@@ -117,11 +117,8 @@ do
   -- Don't show the mode, since it's already in the status line
   vim.o.showmode = false
 
-  -- Sync clipboard between OS and Neovim.
-  --  Schedule the setting after `UiEnter` because it can increase startup-time.
-  --  Remove this option if you want your OS clipboard to remain independent.
-  --  See `:help 'clipboard'`
-  vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
+  -- Keep the unnamed register separate from the system clipboard.
+  vim.o.clipboard = ''
 
   -- Enable break indent
   vim.o.breakindent = true
@@ -179,6 +176,9 @@ end
 do
   -- [[ Basic Keymaps ]]
   --  See `:help vim.keymap.set()`
+
+  -- Map "* to the system clipboard on providers with a separate primary selection.
+  vim.keymap.set({ 'n', 'x' }, '"*', '"+', { desc = 'Use the system clipboard register' })
 
   -- Clear highlights on search when pressing <Esc> in normal mode
   --  See `:help hlsearch`
